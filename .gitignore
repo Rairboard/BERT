@@ -1,0 +1,5 @@
+sim
+*.vcd
+__pycache__/
+*_answer.v
+*:Zone.Identifier

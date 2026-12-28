@@ -10,7 +10,7 @@ module lfsr(
 
     always @(posedge clk) begin
         if(rst) begin
-            state <= 16'hACE1';
+            state <= 16'hACE1;
         end
         else begin
             state <= {state[0] ^ state[2] ^ state[3] ^ state[5], state[15:1]};

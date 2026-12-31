@@ -1,19 +1,23 @@
-module lfsr(
+module lfsr #(
+    parameter seed = 32'hACE1ACE1
+)
+
+(
     input wire clk,
     input wire rst,
     output wire bit_out
 );
 
-    reg [15:0] state;
+    reg [31:0] state;
 
     assign bit_out = state[0];
 
     always @(posedge clk) begin
         if(rst) begin
-            state <= 16'hACE1;
+            state <= seed;
         end
         else begin
-            state <= {state[0] ^ state[2] ^ state[3] ^ state[5], state[15:1]};
+            state <= {state[0] ^ state[10] ^ state[30] ^ state[31], state[31:1]};
         end
     end
 

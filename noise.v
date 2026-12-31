@@ -41,7 +41,7 @@ module noise(
                 */
                 if(sample_count == 11) begin
                     // passed above if meant we have collected 12 samples
-                    noise_out <= sum  + {sample[2:0], bit_in} - 90; // calculate noise as current sum + current sample - 90 (current sample = {sample[2:0], bit_in} because of non-block statements)
+                    noise_out <= sum  + {sample[2:0], bit_in} - 90; // calculate noise as sum thus far + current sample - 90 (current sample = {sample[2:0], bit_in} because of non-block statements)
                     valid <= 1; // set valid high to indicate noise_out is ready
 
                     // reset sum and sample_count for next batch of samples, don't need to reset bit_count because bit_count is 4 bits and will reset to 0 after reaching 3 when incremented

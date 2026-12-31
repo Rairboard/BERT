@@ -11,7 +11,9 @@ rng = np.random.default_rng(seed=1)
 def gaussian_noise(n, sigma):
     # Later: replace this with a sum of uniform random numbers (central limit theorem)
     # return rng.normal(0.0, sigma, n)
-    return np.sum(rng.uniform(-sigma, sigma, (12, n)), axis=0) / 2
+    # return np.sum(rng.uniform(-sigma, sigma, (12, n)), axis=0) / 2
+    u = rng.integers(0, 16, (12, n))
+    return (u.sum(axis=0) - 90) * sigma / 16
 
 #configuration:
 #eb: energy per bit

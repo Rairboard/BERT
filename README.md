@@ -57,3 +57,11 @@ At 6 dB the measured BER is somewhat lower. The noise is a sum of uniform
 numbers, so it can never exceed 90 in size and produces large values less often
 than a true Gaussian would. Random variation may also account for part of the
 gap.
+
+## FPGA synthesis
+
+Synthesized with Yosys and placed and routed with nextpnr for the
+iCE40HX1K (TQ144). Not yet tested on a physical board.
+
+- Logic cells: 195 / 1280 (15%)
+- Estimated max clock: 119.77 MHz (target 12 MHz)

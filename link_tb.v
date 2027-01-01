@@ -6,9 +6,9 @@ module link_tb;
     wire [31:0] error_count;
 
     integer i = 0;
-    integer N  = 10_000;
+    integer N  = 100_000;
 
-    link #(.A(9'sd32)) 
+    link #(.A(9'sd45)) 
     uut (
         .clk(clk),
         .rst(rst),
